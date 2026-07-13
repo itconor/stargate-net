@@ -1,0 +1,8 @@
+# fan-use sound assets — fetched at Docker build time from their original
+# public repos (see stargate_gate/Dockerfile), never committed here
+stargate_gate/rootfs/app/web/sounds/*.mp3
+
+__pycache__/
+*.pyc
+.DS_Store
+relay/data/

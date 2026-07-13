@@ -1,0 +1,13 @@
+# Deploy on the VPS. Front with Caddy/nginx for TLS (wss://), or run behind a
+# Cloudflare Tunnel. Set a RELAY_SECRET and give it to each gate's add-on.
+services:
+  relay:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      RELAY_SECRET: "change-me-shared-across-your-gates"
+      DATA_DIR: "/data"
+    volumes:
+      - ./data:/data          # persists the gate registry across restarts

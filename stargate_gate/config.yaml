@@ -1,0 +1,57 @@
+name: Stargate Gate
+version: "0.1.0"
+slug: stargate_gate
+description: >-
+  Inter-house Stargate dialling computer. Dial another family's gate over the
+  public relay and take over their TV with an incoming wormhole, flash their
+  lights red→blue, and leave a short message.
+url: "https://github.com/itconor/stargate-net"
+arch: [aarch64, amd64, armv7]
+init: false
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:hexagon-multiple
+panel_title: Stargate
+hassio_api: true
+homeassistant_api: true
+host_network: false
+# write rendered takeover videos into /homeassistant/www/stargate (served at /local/…)
+map:
+  - homeassistant_config:rw
+
+options:
+  relay_url: "wss://hub.signalscope.site/stargate/"
+  relay_secret: ""
+  gate_name: "My Gate"
+  media_player: "media_player.tv_living_room_tv"
+  media_player_power: "media_player.living_room_living_room_tv_2"
+  announce_target: "assist_satellite.home_assistant_voice_0ad4d2_assist_satellite"
+  tts_entity: "tts.home_assistant_cloud"
+  light_group: "light.living_room"
+  takeover_mode: "prerender"
+  wormhole_seconds: 45
+  media_base_url: "http://homeassistant.local:8123"
+
+schema:
+  relay_url: "str"
+  relay_secret: "str?"
+  gate_name: "str"
+  # the CAST target the video plays on (e.g. the DLNA renderer, available once the TV is awake)
+  media_player: "str"
+  # optional power/WoL entity turned ON first to wake the TV (e.g. the samsungtv entity)
+  media_player_power: "str?"
+  # optional speaker / Nabu that SPEAKS the message while the TV wakes
+  # (assist_satellite.*, notify.*, or a media_player.* for TTS)
+  announce_target: "str?"
+  tts_entity: "str?"
+  # HA light (or light group) that flashes red (incoming) then blue (established), then restores
+  light_group: "str"
+  # auto = live-cast to Cast/Google TVs, pre-render (rendered video) to Apple TV / Samsung
+  takeover_mode: "list(auto|live|prerender)"
+  # how long to hold the wormhole (blue) before restoring the lights
+  wormhole_seconds: "int?"
+  # HA LAN URL so the TV can fetch the rendered video (e.g. http://192.168.0.176:8123)
+  media_base_url: "str"
+
+# NOTE: this gate's address is ASSIGNED by the relay on first connect and shown
+# in the web UI — you don't set it here. Read it out to friends so they can dial you.

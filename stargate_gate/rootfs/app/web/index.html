@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stargate Dialing Computer</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ THE GATE ============ -->
+  <div id="stage">
+    <svg id="gate" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet"></svg>
+
+    <!-- wormhole puddle (revealed on establish) -->
+    <div id="puddle"></div>
+
+    <!-- status banner over the gate -->
+    <div id="banner" class="hidden"></div>
+    <!-- incoming address readout -->
+    <div id="address" class="hidden"></div>
+    <!-- message from the far side -->
+    <div id="message" class="hidden"></div>
+  </div>
+
+  <!-- ============ CONTROL PANEL ============ -->
+  <aside id="panel">
+    <header>
+      <h1>DIALLING COMPUTER</h1>
+      <div id="link" class="pill">RELAY: <span id="linkState">…</span></div>
+      <div class="pill">THIS GATE: <span id="selfName">—</span></div>
+    </header>
+
+    <section id="selfBox">
+      <h2>Your Gate Address <span class="hint">— read this out to dial you</span></h2>
+      <div id="selfGlyphs">—</div>
+      <div id="selfCode" class="code">—</div>
+    </section>
+
+    <section>
+      <h2>Dial an Address</h2>
+      <input id="addrInput" placeholder="e.g. 12 5 33 8 19 27">
+      <button id="dialAddrBtn" class="btn dial" style="margin-top:8px">DIAL ADDRESS</button>
+    </section>
+
+    <section>
+      <h2>Saved Gates</h2>
+      <div id="phonebook"></div>
+    </section>
+
+    <section>
+      <h2>Message (shown at the far side)</h2>
+      <input id="msg" maxlength="120" placeholder="Chevron seven… locked.">
+    </section>
+
+    <section class="actions">
+      <button id="dialBtn" class="btn dial" disabled>DIAL</button>
+      <button id="abortBtn" class="btn abort" disabled>ABORT</button>
+    </section>
+
+    <section class="test">
+      <h2>Diagnostics</h2>
+      <button id="simIncoming" class="btn ghost">Simulate incoming wormhole</button>
+      <button id="soundTest" class="btn ghost">Test chevron sound</button>
+    </section>
+  </aside>
+
+</div>
+
+<script src="glyphs.js?v=3"></script>
+<script src="gate.js?v=3"></script>
+</body>
+</html>

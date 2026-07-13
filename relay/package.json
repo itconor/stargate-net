@@ -1,0 +1,8 @@
+{
+  "name": "stargate-relay",
+  "version": "0.1.0",
+  "description": "Public WebSocket hub routing inter-house Stargate dial events",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "ws": "^8.18.0" }
+}
